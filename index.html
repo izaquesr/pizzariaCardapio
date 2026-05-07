@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Bruguni Pizzaria – Cardápio Digital</title>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Bru<span>guni</span></div>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-label">🍕 Cardápio Digital</div>
+        <h1>A pizza <em>perfeita</em><br>está aqui</h1>
+        <p>Peça agora e receba no conforto da sua casa</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('pizzas',this)">🍕 Pizzas</button>
+        <button class="tab-btn" onclick="showTab('bebidas',this)">🥤 Bebidas</button>
+        <button class="tab-btn" onclick="showTab('sobremesas',this)">🍰 Sobremesas</button>
+    </div>
+
+    <!-- PIZZAS -->
+    <div class="section active" id="sec-pizzas">
+        <div class="section-title">🍕 Nossas Pizzas</div>
+        <div class="grid" id="grid-pizzas"></div>
+    </div>
+
+    <!-- BEBIDAS -->
+    <div class="section" id="sec-bebidas">
+        <div class="section-title">🥤 Bebidas</div>
+        <div class="grid" id="grid-bebidas"></div>
+    </div>
+
+    <!-- SOBREMESAS -->
+    <div class="section" id="sec-sobremesas">
+        <div class="section-title">🍰 Sobremesas</div>
+        <div class="grid" id="grid-sobremesas"></div>
+    </div>
+
+    <!-- OVERLAY + DRAWER -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="drawer" id="drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">🛒 Seu Pedido</span>
+            <button class="close-btn" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="drawer-body" id="drawerBody">
+            <div class="drawer-empty">Seu carrinho está vazio.</div>
+        </div>
+        <div class="drawer-footer">
+            <div class="checkout-form">
+                <div class="form-row">
+                    <label>Seu Nome *</label>
+                    <input type="text" id="clientName" placeholder="Ex: João Silva">
+                </div>
+                <div class="form-row">
+                    <label>Endereço de Entrega *</label>
+                    <textarea id="clientAddress" rows="2" placeholder="Rua, número, bairro..."></textarea>
+                </div>
+            </div>
+            <div class="total-row">
+                <span class="total-label">Total do pedido</span>
+                <span class="total-price" id="totalPrice">R$ 0,00</span>
+            </div>
+            <button class="whatsapp-btn" id="whatsappBtn" onclick="finalizarPedido()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                    <path
+                        d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.101 1.523 5.824L.057 23.998l6.332-1.46A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.8 9.8 0 01-5.012-1.373l-.36-.214-3.754.865.934-3.648-.234-.375A9.757 9.757 0 012.18 12c0-5.42 4.4-9.818 9.82-9.818 5.422 0 9.82 4.399 9.82 9.818s-4.397 9.818-9.82 9.818z" />
+                </svg>
+                Finalizar via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✓ Adicionado ao carrinho!</div>
+
+    <!-- PIZZA OPTIONS MODAL (inline on card) -->
+    <div id="pizzaModal"
+        style="display:none; position:fixed; inset:0; z-index:250; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.7);">
+        <div
+            style="background:var(--surface); border:1px solid var(--accent); border-radius:20px; width:100%; max-width:460px; padding:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <span id="modalPizzaName"
+                    style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--cream);"></span>
+                <button onclick="closeModal()"
+                    style="background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;">✕</button>
+            </div>
+
+            <!-- TIPO -->
+            <div class="opt-label">Tipo de pizza</div>
+            <div class="opt-row" id="tipoOpts">
+                <div class="opt-chip sel" data-group="tipo" data-val="inteira" onclick="selectOpt(this)">Inteira</div>
+                <div class="opt-chip" data-group="tipo" data-val="meia" onclick="selectOpt(this)">Meia a meia</div>
+            </div>
+
+            <!-- SABOR 1 -->
+            <div class="opt-label" id="s1label">Sabor</div>
+            <div style="overflow-x:auto; scrollbar-width:none;">
+                <div class="opt-row" id="sabor1Opts" style="flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- SABOR 2 (meia a meia) -->
+            <div id="sabor2Block" style="display:none;">
+                <div class="opt-label">2º Sabor</div>
+                <div class="opt-row" id="sabor2Opts" style="flex-wrap:wrap;"></div>
+            </div>
+
+            <!-- BORDA -->
+            <div class="opt-label" style="margin-top:8px;">Borda</div>
+            <div class="opt-row" id="bordaOpts">
+                <div class="opt-chip sel" data-group="borda" data-val="Sem borda" onclick="selectOpt(this)">Sem borda
+                </div>
+                <div class="opt-chip" data-group="borda" data-val="Borda de catupiry" onclick="selectOpt(this)">Catupiry
+                    +R$5</div>
+                <div class="opt-chip" data-group="borda" data-val="Borda de cheddar" onclick="selectOpt(this)">Cheddar
+                    +R$5</div>
+                <div class="opt-chip" data-group="borda" data-val="Borda de chocolate" onclick="selectOpt(this)">
+                    Chocolate +R$5</div>
+            </div>
+
+            <button class="opt-confirm" onclick="confirmPizzaAdd()" style="margin-top:14px; width:100%; padding:12px;">
+                Adicionar ao Carrinho 🛒
+            </button>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
