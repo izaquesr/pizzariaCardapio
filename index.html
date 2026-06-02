@@ -5,140 +5,214 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Bruguni Pizzaria – Cardápio Digital</title>
+    <title>Bruguni II Pizzaria & Esfiharia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Oswald:wght@300;400;600&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
 </head>
 
 <body>
 
-    <!-- HEADER -->
     <header>
-        <div class="logo">Bru<span>guni</span></div>
-        <button class="cart-btn" onclick="toggleCart()">
-            🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
-        </button>
+        <div class="logo-header">
+            <div class="logo-circle"><span>BRUGUNI<br>II</span></div>
+            <div class="logo-text">
+                <h1>BRUGUNI II</h1>
+                <p>Pizzaria & Esfiharia</p>
+            </div>
+        </div>
+        <nav id="main-nav">
+            <a onclick="showSection('home')">Início</a>
+            <a onclick="showSection('menu')">Cardápio</a>
+            <a href="tel:5812-1547">Contato</a>
+        </nav>
+        <div style="display:flex;gap:10px;align-items:center;">
+            <button class="btn-cart" onclick="openCart()">
+                🛒 Carrinho <span class="cart-count" id="cart-count">0</span>
+            </button>
+            <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
-    <!-- HERO -->
-    <div class="hero">
-        <div class="hero-label">🍕 Cardápio Digital</div>
-        <h1>A pizza <em>perfeita</em><br>está aqui</h1>
-        <p>Peça agora e receba no conforto da sua casa</p>
-    </div>
-
-    <!-- TABS -->
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('pizzas',this)">🍕 Pizzas</button>
-        <button class="tab-btn" onclick="showTab('bebidas',this)">🥤 Bebidas</button>
-        <button class="tab-btn" onclick="showTab('sobremesas',this)">🍰 Sobremesas</button>
-    </div>
-
-    <!-- PIZZAS -->
-    <div class="section active" id="sec-pizzas">
-        <div class="section-title">🍕 Nossas Pizzas</div>
-        <div class="grid" id="grid-pizzas"></div>
-    </div>
-
-    <!-- BEBIDAS -->
-    <div class="section" id="sec-bebidas">
-        <div class="section-title">🥤 Bebidas</div>
-        <div class="grid" id="grid-bebidas"></div>
-    </div>
-
-    <!-- SOBREMESAS -->
-    <div class="section" id="sec-sobremesas">
-        <div class="section-title">🍰 Sobremesas</div>
-        <div class="grid" id="grid-sobremesas"></div>
-    </div>
-
-    <!-- OVERLAY + DRAWER -->
-    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
-    <div class="drawer" id="drawer">
-        <div class="drawer-header">
-            <span class="drawer-title">🛒 Seu Pedido</span>
-            <button class="close-btn" onclick="toggleCart()">✕</button>
+    <section class="hero" id="hero-section">
+        <div class="hero-badge">★★★★★ Qualidade que faz a diferença</div>
+        <h2>PIZZA<br><span>BRUGUNI</span></h2>
+        <div class="hero-sub">Pizzaria & Esfiharia • Jardim Germânia</div>
+        <p class="hero-desc">Delivery e salão todos os dias das 18h às 00h. Peça agora e receba em casa ou retire no
+            balcão!</p>
+        <div class="hero-btns">
+            <button class="btn-primary" onclick="showSection('menu')">🍕 Ver Cardápio</button>
+            <a class="btn-outline" href="tel:5812-1547">📞 Ligar Agora</a>
         </div>
-        <div class="drawer-body" id="drawerBody">
-            <div class="drawer-empty">Seu carrinho está vazio.</div>
+        <div class="hero-info">
+            <div class="info-item"><strong>18h – 00h</strong><span>Todos os dias</span></div>
+            <div class="divider-v"></div>
+            <div class="info-item"><strong>Delivery</strong><span>e Salão</span></div>
+            <div class="divider-v"></div>
+            <div class="info-item"><strong>WhatsApp</strong><span>(11) 98338-3025</span></div>
         </div>
-        <div class="drawer-footer">
-            <div class="checkout-form">
-                <div class="form-row">
-                    <label>Seu Nome *</label>
-                    <input type="text" id="clientName" placeholder="Ex: João Silva">
+    </section>
+
+    <div class="stripe" id="stripe-section">
+        <div class="stripe-inner">
+            <span>🍕 Pizza Artesanal</span><span>⭐ Qualidade Premium</span><span>🛵 Delivery Rápido</span><span>🧀
+                Bordas Especiais</span><span>🍕 Pizzas Grandes e Pequenas</span><span>🥤 Bebidas Geladas</span><span>📍
+                Jardim Germânia – SP</span>
+            <span>🍕 Pizza Artesanal</span><span>⭐ Qualidade Premium</span><span>🛵 Delivery Rápido</span><span>🧀
+                Bordas Especiais</span><span>🍕 Pizzas Grandes e Pequenas</span><span>🥤 Bebidas Geladas</span><span>📍
+                Jardim Germânia – SP</span>
+        </div>
+    </div>
+
+    <section id="cardapio-section">
+        <div id="cardapio">
+            <div class="section-header">
+                <div class="section-tag">Monte seu pedido</div>
+                <h2 class="section-title">Nosso Cardápio</h2>
+            </div>
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="filterMenu('grandes', this)">Pizzas Grandes</button>
+                <button class="tab-btn" onclick="filterMenu('pequenas', this)">Pizzas Pequenas</button>
+                <button class="tab-btn" onclick="filterMenu('bebidas', this)">Bebidas</button>
+            </div>
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <section id="checkout-page">
+        <div class="section-header">
+            <div class="section-tag">Finalize seu pedido</div>
+            <h2 class="section-title">Checkout</h2>
+        </div>
+        <div class="checkout-grid">
+            <div>
+                <div class="checkout-box">
+                    <h3>Tipo de Entrega</h3>
+                    <div class="delivery-toggle">
+                        <div class="del-opt selected" id="opt-retirada" onclick="selectDelivery('retirada')">
+                            <div class="do-icon">🏪</div>
+                            <div class="do-label">Retirada</div>
+                        </div>
+                        <div class="del-opt" id="opt-entrega" onclick="selectDelivery('entrega')">
+                            <div class="do-icon">🛵</div>
+                            <div class="do-label">Entrega</div>
+                        </div>
+                    </div>
+                    <div id="delivery-fields" style="display:none">
+                        <div class="form-group"><label>Nome</label><input type="text" id="cl-nome"
+                                placeholder="Seu nome completo"></div>
+                        <div class="form-group"><label>Telefone</label><input type="tel" id="cl-tel"
+                                placeholder="(11) 99999-9999"></div>
+                        <div class="form-group"><label>Endereço</label><input type="text" id="cl-end"
+                                placeholder="Rua, número, bairro"></div>
+                    </div>
+                    <div id="retirada-info"
+                        style="padding:12px;background:rgba(26,122,46,0.1);border:1px solid var(--green);border-radius:8px;">
+                        <p style="font-size:13px;color:var(--green-light);">📍 Rua Francisco Costabilli Paluri,
+                            56<br>Jardim Germânia – São Paulo</p>
+                    </div>
                 </div>
-                <div class="form-row">
-                    <label>Endereço de Entrega *</label>
-                    <textarea id="clientAddress" rows="2" placeholder="Rua, número, bairro..."></textarea>
+            </div>
+            <div>
+                <div class="checkout-box">
+                    <h3>Seu Pedido</h3>
+                    <div class="order-summary-list" id="order-summary-list"></div>
+                    <div class="checkout-total">
+                        <span>TOTAL</span><strong id="checkout-total-val">R$ 0,00</strong>
+                    </div>
+                    <button class="btn-whatsapp" onclick="sendWhatsApp()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                            <path
+                                d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.534 5.854L0 24l6.296-1.51A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.854 0-3.6-.487-5.112-1.34l-.368-.216-3.736.895.943-3.63-.241-.385A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                        </svg>
+                        Enviar pelo WhatsApp
+                    </button>
+                    <button class="btn-back" onclick="showSection('menu')">← Voltar ao Cardápio</button>
                 </div>
             </div>
-            <div class="total-row">
-                <span class="total-label">Total do pedido</span>
-                <span class="total-price" id="totalPrice">R$ 0,00</span>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">BRUGUNI <span>II</span></div>
+        <p>Pizzaria & Esfiharia</p>
+        <p style="color:var(--text-muted);font-size:12px;margin-top:4px;">Rua Francisco Costabilli Paluri, 56 – Jardim
+            Germânia, São Paulo</p>
+        <div class="footer-contact">
+            <a href="tel:58121547">📞 5812-1547</a>
+            <a href="tel:58121687">📞 5812-1687</a>
+            <a href="tel:11983383025">📱 (11) 98338-3025</a>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);">Delivery e salão: todos os dias das 18h às 00h</p>
+        <div class="footer-bottom">© 2025 Bruguni II Pizzaria & Esfiharia</div>
+    </footer>
+
+    <!-- MODAL BORDA -->
+    <div class="modal-overlay" id="borda-modal">
+        <div class="modal">
+            <div id="modal-img-wrap"></div>
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-product-name"></h3>
+                    <p id="modal-product-price"></p>
+                </div>
+                <button class="modal-close" onclick="closeModal()">✕</button>
             </div>
-            <button class="whatsapp-btn" id="whatsappBtn" onclick="finalizarPedido()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                    <path
-                        d="M11.999 0C5.373 0 0 5.373 0 12c0 2.117.554 4.101 1.523 5.824L.057 23.998l6.332-1.46A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.626 0 11.999 0zm.001 21.818a9.8 9.8 0 01-5.012-1.373l-.36-.214-3.754.865.934-3.648-.234-.375A9.757 9.757 0 012.18 12c0-5.42 4.4-9.818 9.82-9.818 5.422 0 9.82 4.399 9.82 9.818s-4.397 9.818-9.82 9.818z" />
-                </svg>
-                Finalizar via WhatsApp
-            </button>
+            <div class="modal-body">
+                <div id="borda-section">
+                    <div class="modal-label">Escolha a borda</div>
+                    <div class="border-sem" id="bo-sem" onclick="selectBorda('Sem borda')">
+                        <div class="bo-name">Sem Borda Especial</div>
+                    </div>
+                    <div class="border-options">
+                        <div class="border-opt" id="bo-catupiry" onclick="selectBorda('Catupiry')">
+                            <div class="bo-name">Catupiry</div>
+                            <div class="bo-extra">+R$ 5,00</div>
+                        </div>
+                        <div class="border-opt" id="bo-cheddar" onclick="selectBorda('Cheddar')">
+                            <div class="bo-name">Cheddar</div>
+                            <div class="bo-extra">+R$ 5,00</div>
+                        </div>
+                        <div class="border-opt" id="bo-queijo" onclick="selectBorda('Queijo')">
+                            <div class="bo-name">Queijo</div>
+                            <div class="bo-extra">+R$ 5,00</div>
+                        </div>
+                        <div class="border-opt" id="bo-chocolate" onclick="selectBorda('Chocolate')">
+                            <div class="bo-name">Chocolate</div>
+                            <div class="bo-extra">+R$ 5,00</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="no-borda-note" class="no-borda-note" style="display:none">Bebidas não possuem opção de borda.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal-add" onclick="confirmAction('cart')">🛒 Adicionar</button>
+                <button class="btn-modal-buy" onclick="confirmAction('buy')">⚡ Comprar Já</button>
+            </div>
         </div>
     </div>
 
-    <!-- TOAST -->
-    <div class="toast" id="toast">✓ Adicionado ao carrinho!</div>
-
-    <!-- PIZZA OPTIONS MODAL (inline on card) -->
-    <div id="pizzaModal"
-        style="display:none; position:fixed; inset:0; z-index:250; align-items:center; justify-content:center; padding:16px; background:rgba(0,0,0,.7);">
-        <div
-            style="background:var(--surface); border:1px solid var(--accent); border-radius:20px; width:100%; max-width:460px; padding:24px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-                <span id="modalPizzaName"
-                    style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--cream);"></span>
-                <button onclick="closeModal()"
-                    style="background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;">✕</button>
-            </div>
-
-            <!-- TIPO -->
-            <div class="opt-label">Tipo de pizza</div>
-            <div class="opt-row" id="tipoOpts">
-                <div class="opt-chip sel" data-group="tipo" data-val="inteira" onclick="selectOpt(this)">Inteira</div>
-                <div class="opt-chip" data-group="tipo" data-val="meia" onclick="selectOpt(this)">Meia a meia</div>
-            </div>
-
-            <!-- SABOR 1 -->
-            <div class="opt-label" id="s1label">Sabor</div>
-            <div style="overflow-x:auto; scrollbar-width:none;">
-                <div class="opt-row" id="sabor1Opts" style="flex-wrap:wrap;"></div>
-            </div>
-
-            <!-- SABOR 2 (meia a meia) -->
-            <div id="sabor2Block" style="display:none;">
-                <div class="opt-label">2º Sabor</div>
-                <div class="opt-row" id="sabor2Opts" style="flex-wrap:wrap;"></div>
-            </div>
-
-            <!-- BORDA -->
-            <div class="opt-label" style="margin-top:8px;">Borda</div>
-            <div class="opt-row" id="bordaOpts">
-                <div class="opt-chip sel" data-group="borda" data-val="Sem borda" onclick="selectOpt(this)">Sem borda
-                </div>
-                <div class="opt-chip" data-group="borda" data-val="Borda de catupiry" onclick="selectOpt(this)">Catupiry
-                    +R$5</div>
-                <div class="opt-chip" data-group="borda" data-val="Borda de cheddar" onclick="selectOpt(this)">Cheddar
-                    +R$5</div>
-                <div class="opt-chip" data-group="borda" data-val="Borda de chocolate" onclick="selectOpt(this)">
-                    Chocolate +R$5</div>
-            </div>
-
-            <button class="opt-confirm" onclick="confirmPizzaAdd()" style="margin-top:14px; width:100%; padding:12px;">
-                Adicionar ao Carrinho 🛒
-            </button>
+    <div class="cart-backdrop" id="cart-backdrop" onclick="closeCart()"></div>
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h3>Seu Carrinho</h3>
+            <button class="cart-close" onclick="closeCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>TOTAL</span><strong id="cart-total">R$ 0,00</strong></div>
+            <button class="btn-checkout" onclick="goCheckout()">Finalizar Pedido →</button>
         </div>
     </div>
+
+    <div class="notification" id="notification">Item adicionado! 🎉</div>
 
     <script src="./script.js"></script>
 </body>
